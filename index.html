@@ -311,7 +311,7 @@
 <section id="seat-checkin" class="py-16 bg-sky-50/70 border-t border-sky-100">
     <div class="container mx-auto px-4 max-w-4xl">
         <div class="text-center mb-8">
-            <span class="inline-block bg-[#004098] text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">LUCKY AIR (DR) · SEAT &amp; CHECK-IN</span>
+            <span class="inline-block bg-[#004098] text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">RUILI AIRLINES (DR) · SEAT &amp; CHECK-IN</span>
             <h2 class="text-2xl md:text-3xl font-bold text-slate-800">루이리항공 좌석 · 체크인 안내</h2>
             <p class="text-slate-600 mt-2 text-sm">항공권 발권(E-티켓 발행) 완료 후 아래 순서로 준비해 주세요. 세부 규정은 항공사 공지를 기준으로 합니다.</p>
         </div>
@@ -337,7 +337,10 @@
                 <p>전세기 · 그룹 운임 특성상 <strong>사전 좌석 지정이 제한</strong>될 수 있습니다. 온라인 체크인이 열리는 경우 가능한 좌석을 먼저 확인하시고, 공항 카운터에서는 <strong>일행 여권을 함께 제시</strong>하여 인접 좌석 배정을 요청해 주세요.</p>
                 <p class="text-slate-500">위탁 수하물 규정(중량·개수)은 발권 시 항공사 안내를 따릅니다. 출국 당일 미팅 시간에 맞춰 집결해 주세요.</p>
             </div>
-            <p class="text-xs text-slate-500 leading-relaxed">※ 항공사 정책 및 당일 공항 사정에 따라 체크인 절차·좌석 배정 방식이 변동될 수 있습니다.</p>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">※ 항공사 정책 및 당일 공항 사정에 따라 체크인 절차·좌석 배정 방식이 변동될 수 있습니다.</p>
+            <a href="https://www.rlair.net/" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#004098] hover:bg-[#002d6b] text-white font-bold py-3 px-5 rounded-xl shadow-md transition text-sm">
+                <i class="fa-solid fa-plane-circle-check"></i> 루이리항공 공식 홈페이지 (rlair.net)
+            </a>
         </div>
 
         <div class="bg-white rounded-3xl shadow-md border border-sky-100 p-6 md:p-8">
@@ -397,11 +400,11 @@
         </div>
         <div class="flex flex-wrap justify-center gap-2 mb-6 relative z-20">
             <button onclick="filterMap('all')" id="btn-map-all" class="map-btn bg-purple-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-md border border-purple-600 transition text-sm">전체 여정</button>
-            <button onclick="filterMap('day1')" id="btn-map-day1" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">1일차 청주→곤명</button>
+            <button onclick="filterMap('day1')" id="btn-map-day1" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">1일차 도계→청주→곤명</button>
             <button onclick="filterMap('day2')" id="btn-map-day2" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">2일차 곤명 시내</button>
             <button onclick="filterMap('day3')" id="btn-map-day3" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">3일차 석림·구향동굴</button>
             <button onclick="filterMap('day4')" id="btn-map-day4" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">4일차 토림</button>
-            <button onclick="filterMap('day5')" id="btn-map-day5" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">5일차 관도고진·귀국</button>
+            <button onclick="filterMap('day5')" id="btn-map-day5" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">5일차 관도고진→도계</button>
         </div>
         <div class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-2xl bg-white relative z-10">
             <div id="map"></div>
@@ -448,13 +451,14 @@
                     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                         <div class="flex items-center gap-4">
                             <span class="text-4xl bg-cyan-100 p-3 rounded-2xl">🛫</span>
-                            <div><h3 class="font-bold text-2xl text-slate-800">청주 출발 → 곤명 도착</h3><p class="text-cyan-600 font-medium">2027.03.16(화) · 청주 → 곤명 · 전용차량</p></div>
+                            <div><h3 class="font-bold text-2xl text-slate-800">강원 도계 출발 → 청주공항 → 곤명 도착</h3><p class="text-cyan-600 font-medium">2027.03.16(화) · 도계 → 청주 → 곤명 · 전용차량</p></div>
                         </div>
                         <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-600 font-semibold shadow-sm"><span class="text-cyan-700 font-bold">식사</span> 석: 기내식</div>
                     </div>
                     <div class="space-y-6">
-                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">21:55</span> 청주국제공항 출발 (DR5040)</h4><p class="text-slate-500 text-sm mt-1">청주국제공항 집결 후 체크인 · 출국 수속 · 루이리항공 직항 탑승</p></div>
-                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-indigo-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">01:50 (+1일)</span> 곤명 창수이 국제공항 도착</h4><p class="text-slate-500 text-sm mt-1">입국 수속 후 가이드 미팅 → 전용차량으로 숙소 이동 (공항에서 숙소까지 약 35분)</p></div>
+                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-[#004098]"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-[#004098] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">오후</span> 강원도 도계 출발 → 청주국제공항 이동</h4><p class="text-slate-500 text-sm mt-1">강원도 삼척 도계 집결 후 전용차량으로 청주국제공항 이동</p></div>
+                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">21:55</span> 청주국제공항 출발 (DR5040)</h4><p class="text-slate-500 text-sm mt-1">청주국제공항 체크인 · 출국 수속 · 루이리항공 직항 탑승</p></div>
+                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-indigo-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">01:50 (+1일)</span> 곤명 창수이 국제공항 도착</h4><p class="text-slate-500 text-sm mt-1">입국 수속 후 가이드 미팅 → 전용차량으로 숙소 이동 (공항 인근 윙게이트 약 8분 / 시내 힐튼 가든인 약 35~50분)</p></div>
                         <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-400"></div><h4 class="font-bold text-lg">HOTEL · 곤명 5성급 호텔 투숙</h4><p class="text-slate-500 text-sm mt-1">윙게이트 바이 윈덤 곤명 또는 힐튼 가든인 쿤밍역남 (또는 동급) · 휴식</p>
                             <div class="grid grid-cols-2 gap-2 mt-3 max-w-md">
                                 <img src="assets/images/hotel-wingate-exterior.jpg" alt="윙게이트 바이 윈덤 곤명 전경" class="w-full h-28 object-cover rounded-lg border border-slate-200">
@@ -531,7 +535,8 @@
                         <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">오전</span> 호텔 조식 후 관도고진 관광</h4><p class="text-slate-500 text-sm mt-1 mb-3">곤명의 역사와 문화가 숨 쉬는 옛 거리 관도고진</p><img src="assets/images/day5-guandu.jpg" alt="관도고진" class="schedule-thumb"></div>
                         <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-500"></div><h4 class="font-bold text-lg">중식 후 공항 이동</h4><p class="text-slate-500 text-sm mt-1">버섯 샤브샤브 식사 후 곤명 창수이 국제공항으로 이동</p></div>
                         <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-red-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">15:50</span> 곤명 창수이 국제공항 출발 (DR5039)</h4><p class="text-slate-500 text-sm mt-1">출국 수속 후 청주행 탑승</p></div>
-                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">20:50</span> 청주국제공항 도착 · 해산</h4><p class="text-slate-500 text-sm mt-1">여정을 마치고 청주에서 해산</p></div>
+                        <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">20:50</span> 청주국제공항 도착</h4><p class="text-slate-500 text-sm mt-1">입국 수속 및 수하물 수취 후 전용차량 탑승</p></div>
+                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-[#004098]"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-[#004098] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">귀환</span> 청주국제공항 출발 → 강원도 도계 도착 · 해산</h4><p class="text-slate-500 text-sm mt-1">전용차량으로 강원도 삼척 도계 귀환 후 해산</p></div>
                     </div>
                 </div>
 
@@ -886,8 +891,9 @@
             </thead>
             <tbody>
                 <tr class="day-divider">
-                    <td class="col-date"><strong>제1일</strong><span class="date-sub">3/16 (화)</span><span class="date-city">청주 → 곤명</span></td>
+                    <td class="col-date"><strong>제1일</strong><span class="date-sub">3/16 (화)</span><span class="date-city">도계 → 청주 → 곤명</span></td>
                     <td class="col-desc">
+                        <div class="time-flow"><span class="time-tag">오후</span> 강원도 도계 출발 → 청주국제공항 이동 (전용차량)</div>
                         <div class="time-flow"><span class="time-tag">21:55</span> 청주국제공항 출발 (DR5040) → <span class="time-tag">01:50(+1일)</span> 곤명 창수이 국제공항 도착</div>
                         <ul class="desc-list"><li>가이드 미팅 후 전용차량으로 숙소 이동 · 투숙 및 휴식</li></ul>
                         <hr class="hotel-divider">
@@ -938,12 +944,12 @@
                     <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong> 호텔식</div><div class="meal-simple"><strong>중:</strong> 현지식</div><div class="meal-simple"><strong>석:</strong> 동북요리</div></div></td>
                 </tr>
                 <tr class="day-divider">
-                    <td class="col-date"><strong>제5일</strong><span class="date-sub">3/20 (토)</span><span class="date-city">곤명 → 청주</span></td>
+                    <td class="col-date"><strong>제5일</strong><span class="date-sub">3/20 (토)</span><span class="date-city">곤명 → 청주 → 도계</span></td>
                     <td class="col-desc">
                         <ul class="desc-list">
                             <li><span class="time-tag">오전</span> 호텔 조식 후 <span class="highlight">▶ 관도고진</span> 관광</li>
                             <li>공항 이동 → <span class="time-tag">15:50</span> 곤명 창수이 국제공항 출발 (DR5039)</li>
-                            <li><span class="time-tag">20:50</span> 청주국제공항 도착 · 해산</li>
+                            <li><span class="time-tag">20:50</span> 청주국제공항 도착 → 전용차량으로 강원도 도계 귀환 · 해산</li>
                         </ul>
                     </td>
                     <td class="col-meal"><div class="meal-wrapper"><div class="meal-simple"><strong>조:</strong> 호텔식</div><div class="meal-simple"><strong>중:</strong> 버섯샤브샤브</div><div class="meal-simple"><strong>석:</strong> 기내식</div></div></td>
@@ -1316,9 +1322,11 @@ function trackTmInquiry(action) {
 let currentMap = null, mapInited = false, mapLayers = [], mapDrawSeq = 0, activeBus = null;
 const osrmCache = {};
 const spots = {
+    dogye: { c:[37.2323,129.0434], t:'강원 도계', col:'#004098', i:'🚌' },
     cjj: { c:[36.7166,127.4991], t:'청주국제공항', col:'#64748b', i:'✈️' },
     kmg: { c:[25.1019,102.9292], t:'곤명 창수이공항', col:'#64748b', i:'🛬' },
-    hotel: { c:[25.0020,102.7350], t:'숙소(곤명 시내)', col:'#8b5cf6', i:'🏨' },
+    hotel_wingate: { c:[25.1060,102.9050], t:'윙게이트(공항 인근)', col:'#7c3aed', i:'🏨' },
+    hotel_hilton: { c:[24.9975,102.7310], t:'힐튼 가든인(시내)', col:'#8b5cf6', i:'🏨' },
     xishan: { c:[24.9560,102.6330], t:'서산용문', col:'#f59e0b', i:'⛰️' },
     daguan: { c:[25.0258,102.6736], t:'대관루', col:'#f59e0b', i:'🏯' },
     cuihu: { c:[25.0475,102.7036], t:'취호공원', col:'#10b981', i:'🌳' },
@@ -1331,70 +1339,77 @@ const spots = {
     guandu: { c:[24.9631,102.7586], t:'관도고진', col:'#0ea5e9', i:'🏮' }
 };
 const mapHints = {
-    all: '전체 여정: 청주 → 곤명 창수이공항 → 석림·구향동굴 · 토림 → 관도고진 → 곤명 창수이공항 → 청주',
-    day1: '1일차: 청주국제공항 ✈️ 곤명 창수이공항 → 숙소 이동',
-    day2: '2일차: 숙소 → 서산용문 → 대관루 → 취호공원 → 원통사 → 운남민속촌 → 남핑보행가 → 숙소',
-    day3: '3일차: 숙소 → 대/소석림 → 구향동굴 → 숙소',
-    day4: '4일차: 숙소 → 원모 토림풍경구 → 숙소 (영상가무쇼)',
-    day5: '5일차: 숙소 → 관도고진 → 곤명 창수이공항 ✈️ 청주국제공항'
+    all: '전체 여정: 강원 도계 → 청주공항 ✈️ 곤명공항 → 윙게이트(공항)·힐튼 가든인(시내) → 석림·구향동굴·토림·관도고진 → 청주공항 → 강원 도계',
+    day1: '1일차: 강원 도계 → 청주국제공항 ✈️ 곤명 창수이공항 → 공항 인근 윙게이트 / 시내 힐튼 가든인',
+    day2: '2일차: 시내 호텔(힐튼 가든인) → 서산용문 → 대관루 → 취호공원 → 원통사 → 운남민속촌 → 남핑보행가 → 호텔',
+    day3: '3일차: 호텔(힐튼/윙게이트) → 대/소석림 → 구향동굴 → 호텔',
+    day4: '4일차: 호텔(힐튼/윙게이트) → 원모 토림풍경구 → 호텔 (영상가무쇼)',
+    day5: '5일차: 호텔 → 관도고진 → 곤명 창수이공항 ✈️ 청주국제공항 → 강원 도계 귀환'
 };
 const routes = {
     all: {
-        zoom: ['cjj','kmg','hotel','shilin','jiuxiang','tolin','guandu'],
+        zoom: ['dogye','cjj','kmg','hotel_wingate','hotel_hilton','shilin','jiuxiang','tolin','guandu'],
+        extraPins: ['hotel_wingate','hotel_hilton'],
         maxZoom: 7,
         legs: [
+            { from:'dogye', to:'cjj', mode:'road', color:'#004098', label:'강원 도계 → 청주국제공항' },
             { from:'cjj', to:'kmg', mode:'air', color:'#0891b2', label:'DR5040 청주→곤명 (21:55→01:50)', durationMin: 295 },
-            { from:'kmg', to:'hotel', mode:'road', color:'#0891b2' },
-            { from:'hotel', to:'shilin', mode:'road', color:'#059669' },
+            { from:'kmg', to:'hotel_wingate', mode:'road', color:'#7c3aed', label:'공항 → 윙게이트(약 8분)' },
+            { from:'hotel_wingate', to:'hotel_hilton', mode:'road', color:'#8b5cf6', label:'시내 거점 힐튼 가든인' },
+            { from:'hotel_hilton', to:'shilin', mode:'road', color:'#059669' },
             { from:'shilin', to:'jiuxiang', mode:'road', color:'#0891b2' },
-            { from:'jiuxiang', to:'hotel', mode:'road', color:'#0891b2' },
-            { from:'hotel', to:'tolin', mode:'road', color:'#ea580c' },
-            { from:'tolin', to:'hotel', mode:'road', color:'#ea580c' },
-            { from:'hotel', to:'guandu', mode:'road', color:'#0ea5e9' },
+            { from:'jiuxiang', to:'hotel_hilton', mode:'road', color:'#0891b2' },
+            { from:'hotel_hilton', to:'tolin', mode:'road', color:'#ea580c' },
+            { from:'tolin', to:'hotel_hilton', mode:'road', color:'#ea580c' },
+            { from:'hotel_hilton', to:'guandu', mode:'road', color:'#0ea5e9' },
             { from:'guandu', to:'kmg', mode:'road', color:'#0ea5e9' },
-            { from:'kmg', to:'cjj', mode:'air', color:'#64748b', label:'DR5039 곤명→청주 (15:50→20:50)', durationMin: 240 }
+            { from:'kmg', to:'cjj', mode:'air', color:'#64748b', label:'DR5039 곤명→청주 (15:50→20:50)', durationMin: 240 },
+            { from:'cjj', to:'dogye', mode:'road', color:'#004098', label:'청주국제공항 → 강원 도계 귀환' }
         ]
     },
     day1: {
-        zoom: ['cjj','kmg','hotel'], maxZoom: 11,
+        zoom: ['kmg','hotel_wingate','hotel_hilton'], extraPins: ['hotel_wingate','hotel_hilton'], maxZoom: 11,
         legs: [
+            { from:'dogye', to:'cjj', mode:'road', color:'#004098', label:'강원 도계 → 청주국제공항' },
             { from:'cjj', to:'kmg', mode:'air', color:'#0891b2', label:'DR5040 (21:55→01:50)', durationMin: 295 },
-            { from:'kmg', to:'hotel', mode:'road', color:'#0891b2' }
+            { from:'kmg', to:'hotel_wingate', mode:'road', color:'#7c3aed', label:'공항 인근 윙게이트 (약 8분)' },
+            { from:'hotel_wingate', to:'hotel_hilton', mode:'road', color:'#8b5cf6', label:'시내 힐튼 가든인 위치' }
         ]
     },
     day2: {
-        zoom: ['hotel','xishan','daguan','cuihu','yuantong','ethnic','nanping'], maxZoom: 12,
+        zoom: ['hotel_hilton','hotel_wingate','xishan','daguan','cuihu','yuantong','ethnic','nanping'], extraPins: ['hotel_wingate'], maxZoom: 12,
         legs: [
-            { from:'hotel', to:'xishan', mode:'road', color:'#f59e0b' },
+            { from:'hotel_hilton', to:'xishan', mode:'road', color:'#f59e0b' },
             { from:'xishan', to:'daguan', mode:'road', color:'#f59e0b' },
             { from:'daguan', to:'cuihu', mode:'road', color:'#10b981' },
             { from:'cuihu', to:'yuantong', mode:'road', color:'#f59e0b' },
             { from:'yuantong', to:'ethnic', mode:'road', color:'#e11d48' },
             { from:'ethnic', to:'nanping', mode:'road', color:'#10b981' },
-            { from:'nanping', to:'hotel', mode:'road', color:'#8b5cf6' }
+            { from:'nanping', to:'hotel_hilton', mode:'road', color:'#8b5cf6' }
         ]
     },
     day3: {
-        zoom: ['hotel','shilin','jiuxiang'], maxZoom: 10,
+        zoom: ['hotel_hilton','hotel_wingate','shilin','jiuxiang'], extraPins: ['hotel_wingate'], maxZoom: 10,
         legs: [
-            { from:'hotel', to:'shilin', mode:'road', color:'#059669' },
+            { from:'hotel_hilton', to:'shilin', mode:'road', color:'#059669' },
             { from:'shilin', to:'jiuxiang', mode:'road', color:'#0891b2' },
-            { from:'jiuxiang', to:'hotel', mode:'road', color:'#0891b2' }
+            { from:'jiuxiang', to:'hotel_hilton', mode:'road', color:'#0891b2' }
         ]
     },
     day4: {
-        zoom: ['hotel','tolin'], maxZoom: 9,
+        zoom: ['hotel_hilton','hotel_wingate','tolin'], extraPins: ['hotel_wingate'], maxZoom: 9,
         legs: [
-            { from:'hotel', to:'tolin', mode:'road', color:'#ea580c' },
-            { from:'tolin', to:'hotel', mode:'road', color:'#ea580c' }
+            { from:'hotel_hilton', to:'tolin', mode:'road', color:'#ea580c' },
+            { from:'tolin', to:'hotel_hilton', mode:'road', color:'#ea580c' }
         ]
     },
     day5: {
-        zoom: ['hotel','guandu','kmg','cjj'], maxZoom: 11,
+        zoom: ['hotel_hilton','hotel_wingate','guandu','kmg'], extraPins: ['hotel_wingate'], maxZoom: 11,
         legs: [
-            { from:'hotel', to:'guandu', mode:'road', color:'#0ea5e9' },
+            { from:'hotel_hilton', to:'guandu', mode:'road', color:'#0ea5e9' },
             { from:'guandu', to:'kmg', mode:'road', color:'#0ea5e9' },
-            { from:'kmg', to:'cjj', mode:'air', color:'#64748b', label:'DR5039 (15:50→20:50)', durationMin: 240 }
+            { from:'kmg', to:'cjj', mode:'air', color:'#64748b', label:'DR5039 (15:50→20:50)', durationMin: 240 },
+            { from:'cjj', to:'dogye', mode:'road', color:'#004098', label:'청주국제공항 → 강원 도계 귀환' }
         ]
     }
 };
@@ -1720,8 +1735,9 @@ async function drawMap(routeKey) {
     if (mover && currentMap.hasLayer(mover)) currentMap.removeLayer(mover);
     mapLayers = mapLayers.filter(layer => layer !== mover);
     if (activeBus === mover) activeBus = null;
-    // 재생 종료 요약 뷰는 현지 스팟 기준 (청주 출발 공항 제외)
-    const finalKeys = zoomKeys.filter(k => k !== 'cjj');
+    // 재생 종료 요약 뷰는 현지 스팟 기준 (한국 출발지 제외)
+    (routeData.extraPins || []).forEach(k => addPin(k));
+    const finalKeys = zoomKeys.filter(k => k !== 'cjj' && k !== 'dogye');
     const overviewKeys = finalKeys.length ? finalKeys : zoomKeys;
     currentMap.fitBounds(L.latLngBounds(overviewKeys.map(k => spots[k].c)), {
         padding: [48, 48],
