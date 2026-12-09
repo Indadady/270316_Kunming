@@ -1,0 +1,246 @@
+<section id="map-section" class="py-16 bg-slate-50 border-t border-slate-200 overflow-hidden relative">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-8 relative z-20">
+            <span class="text-purple-600 font-bold tracking-wider uppercase text-sm bg-purple-100 px-4 py-1.5 rounded-full border border-purple-200 shadow-sm"><i class="fa-solid fa-map-location-dot mr-1"></i> SMART ROUTE</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-5">한눈에 보는 동선 지도</h2>
+            <p class="text-slate-500 mt-3 text-sm font-medium">실제 도로를 따라 이동 순서가 천천히 그려집니다. 항공 구간만 점선입니다.</p>
+            <p id="map-hint" class="text-slate-400 mt-1 text-xs">청주 출발부터 곤명 귀국까지</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 mb-6 relative z-20">
+            <button onclick="filterMap('all')" id="btn-map-all" class="map-btn bg-purple-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-md border border-purple-600 transition text-sm">전체 여정</button>
+            <button onclick="filterMap('day1')" id="btn-map-day1" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">1일차 청주→곤명</button>
+            <button onclick="filterMap('day2')" id="btn-map-day2" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">2일차 곤명 시내</button>
+            <button onclick="filterMap('day3')" id="btn-map-day3" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">3일차 석림·구향동굴</button>
+            <button onclick="filterMap('day4')" id="btn-map-day4" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">4일차 토림</button>
+            <button onclick="filterMap('day5')" id="btn-map-day5" class="map-btn bg-white text-slate-600 font-bold px-4 py-2.5 rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition text-sm">5일차 관도고진·귀국</button>
+        </div>
+        <div class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-2xl bg-white relative z-10">
+            <div id="map"></div>
+            <div id="map-distance" class="hidden absolute top-3 right-3 z-[400] bg-white/92 backdrop-blur px-3 py-2 rounded-xl shadow pointer-events-none text-right">
+                <p class="text-[10px] font-bold text-slate-400 tracking-wide">대략 이동</p>
+                <p id="map-distance-leg" class="font-bold text-xs text-slate-800 leading-snug mt-0.5"></p>
+                <p id="map-distance-time" class="font-black text-sm text-purple-600 mt-0.5"></p>
+                <p id="map-distance-km" class="text-[10px] font-bold text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="map-zoom-btns">
+                <button type="button" onclick="mapZoom(1)" aria-label="줌인">+</button>
+                <button type="button" onclick="mapZoom(-1)" aria-label="줌아웃">−</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="schedule" class="py-16 bg-white border-t border-slate-200">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <div class="text-center sm:text-left">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">세부 탐방 일정 (시간대별)</h2>
+                    <p class="text-slate-500 text-sm mt-1">탭을 눌러 일자별 시간대 일정과 식사·숙박 정보를 확인하세요.</p>
+                </div>
+                <div class="text-center sm:text-right shrink-0 no-print">
+                    <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700 transition"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button>
+                    <p class="mt-2 text-xs text-slate-500 leading-relaxed max-w-[16rem] mx-auto sm:ml-auto sm:mr-0">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
+                </div>
+            </div>
+            <div class="text-center mb-8 space-y-2">
+                <p class="text-xs text-slate-600 font-medium">※ 상기 일정은 항공 및 현지 사정에 의해 다소 변경될 수 있습니다. 시간은 이동 소요시간 기준 예상 흐름입니다.</p>
+            </div>
+            <div class="flex overflow-x-auto no-scrollbar gap-2 mb-8 justify-start md:justify-center px-2">
+                <button class="day-tab shrink-0 px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 font-bold text-sm transition" data-day-tab="1" onclick="openTab(event, 'day1')">1일차(3/16 화)</button>
+                <button class="day-tab shrink-0 px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 font-bold text-sm transition" data-day-tab="2" onclick="openTab(event, 'day2')">2일차(3/17 수)</button>
+                <button class="day-tab shrink-0 px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 font-bold text-sm transition" data-day-tab="3" onclick="openTab(event, 'day3')">3일차(3/18 목)</button>
+                <button class="day-tab shrink-0 px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 font-bold text-sm transition" data-day-tab="4" onclick="openTab(event, 'day4')">4일차(3/19 금)</button>
+                <button class="day-tab shrink-0 px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-500 font-bold text-sm transition" data-day-tab="5" onclick="openTab(event, 'day5')">5일차(3/20 토)</button>
+            </div>
+            <div class="bg-slate-50 rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+
+                <div id="day1" class="tab-content p-6 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl bg-cyan-100 p-3 rounded-2xl">🛫</span>
+                            <div><h3 class="font-bold text-2xl text-slate-800">청주 출발 → 곤명 도착</h3><p class="text-cyan-600 font-medium">2027.03.16(화) · 청주 → 곤명 · 전용차량</p></div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-600 font-semibold shadow-sm"><span class="text-cyan-700 font-bold">식사</span> 석: 기내식</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">21:55</span> 청주국제공항 출발 (DR5040)</h4><p class="text-slate-500 text-sm mt-1">청주국제공항 집결 후 체크인 · 출국 수속 · 루이리항공 직항 탑승</p></div>
+                        <div class="relative pl-8 border-l-2 border-cyan-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-indigo-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">01:50 (+1일)</span> 곤명 창수이 국제공항 도착</h4><p class="text-slate-500 text-sm mt-1">입국 수속 후 가이드 미팅 → 전용차량으로 숙소 이동 (공항에서 숙소까지 약 35분)</p></div>
+                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-400"></div><h4 class="font-bold text-lg">HOTEL · 곤명 5성급 호텔 투숙</h4><p class="text-slate-500 text-sm mt-1">윙게이트 바이 윈덤 곤명 또는 힐튼 가든인 쿤밍역남 (또는 동급) · 휴식</p>
+                            <div class="grid grid-cols-2 gap-2 mt-3 max-w-md">
+                                <img src="assets/images/hotel-wingate-exterior.jpg" alt="윙게이트 바이 윈덤 곤명 전경" class="w-full h-28 object-cover rounded-lg border border-slate-200">
+                                <img src="assets/images/hotel-hilton-exterior.jpg" alt="힐튼 가든인 쿤밍역남 전경" class="w-full h-28 object-cover rounded-lg border border-slate-200">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="day2" class="tab-content hidden p-6 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl bg-amber-100 p-3 rounded-2xl">🏯</span>
+                            <div><h3 class="font-bold text-2xl text-slate-800">곤명 시내 핵심 투어</h3><p class="text-amber-700 font-medium">2027.03.17(수) · 곤명 시내 · 전용차량</p></div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-600 font-semibold shadow-sm"><span class="text-amber-700 font-bold">식사</span> 조: 호텔식 / 중: 사천요리 / 석: 한정식</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="relative pl-8 border-l-2 border-amber-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">오전</span> 호텔 조식 후 전용차량 출발</h4><p class="text-slate-500 text-sm mt-1">곤명 시내 명소 이동</p></div>
+                        <div class="relative pl-8 border-l-2 border-amber-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-500"></div><h4 class="font-bold text-lg">▶ 서산용문 (전동카) &amp; 곤명호 조망</h4><p class="text-slate-500 text-sm mt-1 mb-3">곤명시내와 곤명호가 한눈에 들어오는 서산 전망 명소</p><img src="assets/images/day2-xishan.jpg" alt="서산용문과 곤명호" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-amber-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-orange-500"></div><h4 class="font-bold text-lg">▶ 대관루 (중국 4대 명루)</h4><p class="text-slate-500 text-sm mt-1 mb-3">중국 4대 명루 중 하나인 대관루 관람</p><img src="assets/images/day2-daguan.jpg" alt="대관루" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-amber-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div><h4 class="font-bold text-lg">▶ 취호공원 · 원통사</h4><p class="text-slate-500 text-sm mt-1 mb-3">늘어진 버드나무와 호수가 어우러진 취호공원, 곤명에서 가장 오래된 불교 사원 원통사 방문</p>
+                            <div class="grid grid-cols-2 gap-3"><img src="assets/images/day2-cuihu.jpg" alt="취호공원" class="schedule-thumb"><img src="assets/images/day2-yuantong.jpg" alt="원통사" class="schedule-thumb"></div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-amber-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-rose-500"></div><h4 class="font-bold text-lg">▶ 운남민속촌</h4><p class="text-slate-500 text-sm mt-1 mb-3">윈난 소수민족들의 삶과 문화를 한곳에서 체험</p><img src="assets/images/day2-ethnic.jpg" alt="운남민속촌" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-amber-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-violet-500"></div><h4 class="font-bold text-lg">▶ 남핑보행가 관광 · 전신마사지 (선택)</h4><p class="text-slate-500 text-sm mt-1 mb-3">곤명의 명동이라 불리는 남핑보행가 산책 · 중국 전통 전신 마사지 90분 (매너팁 별도)</p><img src="assets/images/day2-nanping.jpg" alt="남핑보행가" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-400"></div><h4 class="font-bold text-lg">HOTEL · 곤명 5성급 호텔 투숙</h4><p class="text-slate-500 text-sm mt-1">석식 후 숙소 투숙 및 휴식</p></div>
+                    </div>
+                </div>
+
+                <div id="day3" class="tab-content hidden p-6 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl bg-emerald-100 p-3 rounded-2xl">🪨</span>
+                            <div><h3 class="font-bold text-2xl text-slate-800">유네스코 석림 &amp; 구향동굴</h3><p class="text-emerald-700 font-medium">2027.03.18(목) · 곤명 → 석림 → 구향동굴 → 곤명</p></div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-600 font-semibold shadow-sm"><span class="text-emerald-700 font-bold">식사</span> 조: 호텔식 / 중: 오리구이 / 석: 삼겹살 무제한</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="relative pl-8 border-l-2 border-emerald-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">오전</span> 호텔 조식 후 석림으로 이동</h4><p class="text-slate-500 text-sm mt-1">곤명에서 석림까지 약 1시간 30분 소요</p></div>
+                        <div class="relative pl-8 border-l-2 border-emerald-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-600"></div><h4 class="font-bold text-lg">▶ 유네스코 세계자연유산 대/소석림 (전동카)</h4><p class="text-slate-500 text-sm mt-1 mb-3">세계 최대 카르스트 지형을 전동카로 둘러보는 석림 관광</p><img src="assets/images/day3-shilin.jpg" alt="대/소석림" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-emerald-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-500"></div><h4 class="font-bold text-lg">구향동굴로 이동 · ▶ 구향동굴 관광 (리프트)</h4><p class="text-slate-500 text-sm mt-1 mb-3">석림에서 구향동굴까지 약 50분 이동 · 카르스트 종유석 동굴 관람 (리프트 이용)</p><img src="assets/images/day3-jiuxiang.jpg" alt="구향동굴" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-emerald-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-500"></div><h4 class="font-bold text-lg">곤명 복귀 (약 2시간)</h4><p class="text-slate-500 text-sm mt-1">석식 후 숙소 투숙 및 휴식</p></div>
+                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-400"></div><h4 class="font-bold text-lg">HOTEL · 곤명 5성급 호텔 투숙</h4><p class="text-slate-500 text-sm mt-1">윙게이트 또는 힐튼 가든인 (또는 동급)</p></div>
+                    </div>
+                </div>
+
+                <div id="day4" class="tab-content hidden p-6 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl bg-orange-100 p-3 rounded-2xl">🌄</span>
+                            <div><h3 class="font-bold text-2xl text-slate-800">원모 토림풍경구 &amp; 영상가무쇼</h3><p class="text-orange-700 font-medium">2027.03.19(금) · 곤명 → 토림 → 곤명 · 전용차량</p></div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-600 font-semibold shadow-sm"><span class="text-orange-700 font-bold">식사</span> 조: 호텔식 / 중: 현지식 / 석: 동북요리</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="relative pl-8 border-l-2 border-orange-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">오전</span> 호텔 조식 후 토림으로 이동</h4><p class="text-slate-500 text-sm mt-1">곤명에서 토림까지 약 3시간 30분 소요</p></div>
+                        <div class="relative pl-8 border-l-2 border-orange-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-orange-500"></div><h4 class="font-bold text-lg">▶ 원모 토림풍경구 관광</h4><p class="text-slate-500 text-sm mt-1 mb-3">중국의 그랜드캐년이라 불리는 토림 풍경구 관광</p><img src="assets/images/day4-tolin.jpg" alt="원모 토림풍경구" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-orange-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-500"></div><h4 class="font-bold text-lg">곤명 귀환 (약 3시간 30분)</h4><p class="text-slate-500 text-sm mt-1">이동 후 석식 · 숙소 투숙</p></div>
+                        <div class="relative pl-8 border-l-2 border-orange-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-rose-500"></div><h4 class="font-bold text-lg">▶ 차마고도 영상가무쇼 관람</h4><p class="text-slate-500 text-sm mt-1 mb-3">차마고도의 옛 모습을 재현한 영상가무쇼</p><img src="assets/images/day4-show.jpg" alt="영상가무쇼" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-400"></div><h4 class="font-bold text-lg">HOTEL · 곤명 5성급 호텔 투숙</h4><p class="text-slate-500 text-sm mt-1">휴식</p></div>
+                    </div>
+                </div>
+
+                <div id="day5" class="tab-content hidden p-6 md:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-4xl bg-sky-100 p-3 rounded-2xl">🛬</span>
+                            <div><h3 class="font-bold text-2xl text-slate-800">관도고진 · 곤명 출발 → 청주 도착</h3><p class="text-sky-700 font-medium">2027.03.20(토) · 곤명 → 청주 · 전용차량</p></div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-600 font-semibold shadow-sm"><span class="text-sky-700 font-bold">식사</span> 조: 호텔식 / 중: 버섯샤브샤브 / 석: 기내식</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-600"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-cyan-700 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full">오전</span> 호텔 조식 후 관도고진 관광</h4><p class="text-slate-500 text-sm mt-1 mb-3">곤명의 역사와 문화가 숨 쉬는 옛 거리 관도고진</p><img src="assets/images/day5-guandu.jpg" alt="관도고진" class="schedule-thumb"></div>
+                        <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-500"></div><h4 class="font-bold text-lg">중식 후 공항 이동</h4><p class="text-slate-500 text-sm mt-1">버섯 샤브샤브 식사 후 곤명 창수이 국제공항으로 이동</p></div>
+                        <div class="relative pl-8 border-l-2 border-sky-100"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-red-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">15:50</span> 곤명 창수이 국제공항 출발 (DR5039)</h4><p class="text-slate-500 text-sm mt-1">출국 수속 후 청주행 탑승</p></div>
+                        <div class="relative pl-8 border-l-2 border-transparent"><div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div><h4 class="font-bold text-lg"><span class="inline-block mt-1 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">20:50</span> 청주국제공항 도착 · 해산</h4><p class="text-slate-500 text-sm mt-1">여정을 마치고 청주에서 해산</p></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="hotel" class="py-16 bg-white border-t border-slate-200">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-8">
+            <span class="text-violet-600 font-black tracking-widest text-xs uppercase">STAY</span>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">숙박 안내 (5성급 · 4박)</h2>
+            <p class="text-slate-500 mt-2 text-sm">곤명 시내 5성급 호텔 2곳 중 현지 배정 (또는 동급) · 객실은 2인 1실 기준</p>
+        </div>
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+            <article class="bg-slate-50 rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                <div class="grid grid-cols-2 gap-1 bg-slate-200">
+                    <div class="relative">
+                        <img src="assets/images/hotel-wingate-exterior.jpg" alt="윙게이트 바이 윈덤 곤명 전경" class="w-full h-44 object-cover">
+                        <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-bold px-2 py-0.5 rounded">호텔 전경</span>
+                    </div>
+                    <div class="relative">
+                        <img src="assets/images/hotel-wingate-room.jpg" alt="윙게이트 바이 윈덤 곤명 객실" class="w-full h-44 object-cover">
+                        <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-bold px-2 py-0.5 rounded">객실</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-xs font-bold text-violet-600 mb-1">5성급 · 곤명 창수이 공항 인근</p>
+                    <h3 class="font-bold text-lg text-slate-800 mb-1">윙게이트 바이 윈덤 곤명 공항 (Wingate by Wyndham Kunming Airport)</h3>
+                    <p class="text-xs text-slate-500 mb-3">昆明滇中蔚景温德姆酒店 · 공항에서 차로 약 8분 · 2023년 개업</p>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li><i class="fa-solid fa-check text-violet-500 mr-1.5"></i>객실 약 180실 · 22층 규모 (8층~21층 객실)</li>
+                        <li><i class="fa-solid fa-check text-violet-500 mr-1.5"></i>식당 · 카페 운영 · 조식 06:00~10:00 (22층)</li>
+                        <li><i class="fa-solid fa-check text-violet-500 mr-1.5"></i>공항 인근으로 입·출국 동선이 가장 짧은 숙소</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="bg-violet-50 rounded-2xl border border-violet-100 overflow-hidden shadow-sm">
+                <div class="grid grid-cols-2 gap-1 bg-violet-200/60">
+                    <div class="relative">
+                        <img src="assets/images/hotel-hilton-exterior.jpg" alt="힐튼 가든인 쿤밍역남 전경" class="w-full h-44 object-cover">
+                        <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-bold px-2 py-0.5 rounded">호텔 전경</span>
+                    </div>
+                    <div class="relative">
+                        <img src="assets/images/hotel-hilton-room.jpg" alt="힐튼 가든인 쿤밍역남 객실" class="w-full h-44 object-cover">
+                        <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] font-bold px-2 py-0.5 rounded">객실</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-xs font-bold text-violet-700 mb-1">5성급 · 쿤밍역 남측 · 관두구</p>
+                    <h3 class="font-bold text-lg text-slate-800 mb-1">힐튼 가든인 쿤밍역남 (Hilton Garden Inn Kunming Railway Station)</h3>
+                    <p class="text-xs text-slate-500 mb-3">昆明火车站南希尔顿花园酒店 · 공항에서 차로 약 35~50분 · 2025년 개업</p>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li><i class="fa-solid fa-check text-violet-600 mr-1.5"></i>객실 약 223실 · 52층 규모 (객실·스위트 포함)</li>
+                        <li><i class="fa-solid fa-check text-violet-600 mr-1.5"></i>식당 · 카페 운영 · 조식 06:00~10:00</li>
+                        <li><i class="fa-solid fa-check text-violet-600 mr-1.5"></i>쿤밍역에서 약 15~20분 · 시내 관광 동선 연계 편리</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+        <p class="text-center text-xs text-slate-500 mt-6">※ 호텔 배정은 현지 사정에 따라 변경될 수 있으며, 동급 호텔로 대체될 수 있습니다.</p>
+    </div>
+</section>
+
+<section id="places" class="py-16 bg-slate-50 border-t border-slate-200">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-10">
+            <span class="text-cyan-600 font-black tracking-widest text-xs uppercase">VISIT NOTES</span>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">핵심 탐방지 한눈에</h2>
+            <p class="text-slate-500 mt-2 text-sm">곤명·석림·토림 주요 탐방 예정지</p>
+        </div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <img src="assets/images/day3-shilin.jpg" alt="대/소석림" class="w-full h-44 object-cover">
+                <div class="p-5"><span class="text-xs font-bold text-emerald-600">3일차 · 석림</span><h3 class="font-bold text-lg text-slate-800 mt-0.5">유네스코 대/소석림</h3><p class="text-sm text-slate-600 mt-2">세계 최대의 카르스트 지형으로 전동카를 타고 둘러보는 세계자연유산입니다.</p></div>
+            </article>
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <img src="assets/images/day3-jiuxiang.jpg" alt="구향동굴" class="w-full h-44 object-cover">
+                <div class="p-5"><span class="text-xs font-bold text-emerald-600">3일차 · 구향동굴</span><h3 class="font-bold text-lg text-slate-800 mt-0.5">구향동굴</h3><p class="text-sm text-slate-600 mt-2">종유석이 아름다운 카르스트 동굴로, 리프트를 이용해 관람합니다.</p></div>
+            </article>
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <img src="assets/images/day4-tolin.jpg" alt="원모 토림풍경구" class="w-full h-44 object-cover">
+                <div class="p-5"><span class="text-xs font-bold text-orange-600">4일차 · 토림</span><h3 class="font-bold text-lg text-slate-800 mt-0.5">원모 토림풍경구</h3><p class="text-sm text-slate-600 mt-2">중국의 그랜드캐년이라 불리는 협곡 풍경을 감상하는 탐방지입니다.</p></div>
+            </article>
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <img src="assets/images/day2-daguan.jpg" alt="대관루" class="w-full h-44 object-cover">
+                <div class="p-5"><span class="text-xs font-bold text-amber-600">2일차 · 곤명 시내</span><h3 class="font-bold text-lg text-slate-800 mt-0.5">대관루</h3><p class="text-sm text-slate-600 mt-2">중국 4대 명루 중 하나로, 곤명호 주변 정취를 함께 즐길 수 있습니다.</p></div>
+            </article>
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <img src="assets/images/day2-yuantong.jpg" alt="원통사" class="w-full h-44 object-cover">
+                <div class="p-5"><span class="text-xs font-bold text-amber-600">2일차 · 곤명 시내</span><h3 class="font-bold text-lg text-slate-800 mt-0.5">원통사</h3><p class="text-sm text-slate-600 mt-2">곤명에서 가장 오래된 불교 사원으로 고즈넉한 분위기를 느낄 수 있습니다.</p></div>
+            </article>
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <img src="assets/images/day5-guandu.jpg" alt="관도고진" class="w-full h-44 object-cover">
+                <div class="p-5"><span class="text-xs font-bold text-sky-600">5일차 · 곤명</span><h3 class="font-bold text-lg text-slate-800 mt-0.5">관도고진</h3><p class="text-sm text-slate-600 mt-2">곤명의 역사와 문화가 숨 쉬는 옛 거리로, 귀국 전 마지막 관광지입니다.</p></div>
+            </article>
+        </div>
+    </div>
+</section>
+

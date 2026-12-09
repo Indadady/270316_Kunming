@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <!-- TM-IP-REG:C-2026-059022 | TourMaker Smart Guidebook | Unauthorized reproduction prohibited -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="tm-copyright" content="C-2026-059022">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>집나온 여사들 청주·곤명 직항 4박 5일 스마트 가이드북</title>
+    <meta name="description" content="2027.03.16(화)~03.20(토) · 루이리항공 직항 · 곤명·석림·구향동굴·토림 4박 5일 스마트 가이드북">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indadady.github.io/270316_Kunming/">
+    <meta property="og:title" content="집나온 여사들 청주·곤명 스마트 가이드북">
+    <meta property="og:description" content="2027.03.16(화)~03.20(토) · 루이리항공 직항 · 곤명·석림·구향동굴·토림 4박 5일 일정 안내">
+    <meta property="og:image" content="https://indadady.github.io/270316_Kunming/assets/images/og-thumb.jpg">
+    <meta property="og:image:alt" content="중국 윈난성 곤명 석림 대표 전경">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; color: #1e293b; word-break: keep-all; }
+        body.tm-secure-select { -webkit-user-select: none; user-select: none; }
+        body.tm-secure-select input, body.tm-secure-select textarea, body.tm-secure-select [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+        .hero-bg {
+            background: linear-gradient(rgba(3, 18, 42, 0.68), rgba(0, 48, 118, 0.58)), url('assets/images/hero.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        @media (max-width: 768px){ .hero-bg { background-attachment: scroll; } }
+        .tm-ip-fingerprint { position: fixed; left: -9999px; top: -9999px; opacity: 0; pointer-events: none; font-size: 1px; }
+        #map { height: 500px; width: 100%; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); z-index: 10; }
+        @media (min-width: 768px) { #map { height: 600px; } }
+        @media (max-width: 768px) { #map { height: 440px; } }
+        .custom-icon { background: transparent; border: none; }
+        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; }
+        .map-pin-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; color: #fff;
+            border: 2px solid rgba(255,255,255,.95);
+            box-shadow: 0 8px 16px rgba(15,23,42,.18);
+        }
+        .map-pin-label {
+            margin-top: 3px; background: rgba(255,255,255,.96); color: #0f172a;
+            font-size: 10px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2;
+            padding: 2px 6px; border-radius: 6px; white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(15,23,42,.12);
+        }
+        .map-bus { font-size: 22px; line-height: 1; transform-origin: center center; display: inline-block; filter: drop-shadow(0 4px 8px rgba(15,23,42,.35)); }
+        .leaflet-control-zoom { display: none !important; }
+        .map-zoom-btns {
+            position: absolute; left: 12px; bottom: 14px; z-index: 450;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .map-zoom-btns button {
+            width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1;
+            background: rgba(255,255,255,.96); color: #0f172a; font-size: 18px; font-weight: 800;
+            box-shadow: 0 4px 14px rgba(15,23,42,.12);
+        }
+        .map-zoom-btns button:active { transform: scale(.96); }
+        #map-distance { min-width: 8.5rem; max-width: 13.5rem; }
+        .leaflet-tooltip.custom-map-tooltip {
+            background-color: rgba(255,255,255,.95) !important; border: 1px solid #e2e8f0 !important;
+            border-radius: .75rem !important; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1) !important;
+            font-family: 'Noto Sans KR', sans-serif; padding: 6px 12px; white-space: nowrap;
+        }
+        .leaflet-tooltip-top.custom-map-tooltip::before { border-top-color: rgba(255,255,255,.95) !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .animate-fade-in-up { animation: fadeInUp .8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .shake { animation: shake .4s ease-in-out; }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%,75%{transform:translateX(-4px)} 50%{transform:translateX(4px)} }
+        section { scroll-margin-top: 80px; }
+        body.event-day section { scroll-margin-top: 148px; }
+        #phrase-modal { backdrop-filter: blur(5px); }
+        .schedule-thumb { width: 100%; max-width: 16rem; aspect-ratio: 4/3; object-fit: cover; border-radius: .75rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+        .hotel-photo { width: 100%; height: 14rem; object-fit: cover; border-radius: .75rem; border: 1px solid #e2e8f0; }
+        @media screen { #print-area { display: none !important; } }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm 10mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { background: #fff !important; color: #1e293b !important; }
+            header, footer, .print\:hidden, .no-print, #event-day-bar, #toast, #guidebook-lock-modal { display: none !important; }
+            main, body { padding: 0 !important; margin: 0 !important; }
+            #print-area { display: block !important; width: 100%; box-sizing: border-box; }
+            .print-page { display: flex; flex-direction: column; width: 100%; min-height: 277mm; box-sizing: border-box; }
+            .print-page-break { page-break-after: always; break-after: page; }
+            .std-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 10px; }
+            .std-header img { height: 36px; object-fit: contain; }
+            .std-doc-info { text-align: right; font-size: 11.5px; color: #475569; font-weight: 600; }
+            .std-title { text-align: center; margin-bottom: 8px; }
+            .std-title h1 { font-size: 19px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.4px; line-height: 1.35; }
+            .std-overview { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; background: #f8fafc !important; border: 1px solid #94a3b8 !important; border-radius: 6px; padding: 8px 14px; margin-bottom: 8px; font-size: 12px; }
+            .std-overview div { display: flex; gap: 8px; }
+            .std-overview .label { font-weight: 700; color: #004098; }
+            .std-table { width: 100%; flex: 1 1 auto; border-collapse: collapse; font-size: 12px; table-layout: fixed; border: 2px solid #1e293b !important; margin-bottom: 8px; }
+            .std-table th { border: 1px solid #1e293b !important; background: #f8fafc !important; font-weight: 700; text-align: center; padding: 7px 6px !important; color: #1e293b; font-size: 13px; }
+            .std-table td { border: 1px solid #1e293b !important; padding: 7px 9px !important; vertical-align: top; word-break: keep-all; line-height: 1.45; }
+            .std-table tbody tr { page-break-inside: avoid; break-inside: avoid; }
+            .col-date { width: 13%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
+            .col-date .date-sub { display: block; font-size: 11.5px; color: #475569; font-weight: 600; margin-top: 3px; }
+            .col-date .date-city { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #004098; line-height: 1.4; }
+            .col-desc { width: 71%; }
+            .col-meal { width: 16%; text-align: center; vertical-align: middle; }
+            .day-divider td { border-top: 2px solid #1e293b !important; }
+            .time-flow { margin-bottom: 3px; font-weight: 500; }
+            .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; }
+            .highlight { font-weight: 700; color: #0f172a; }
+            .desc-list { list-style: none; margin: 3px 0 0 !important; padding-left: 5px; }
+            .desc-list li { position: relative; padding-left: 14px; margin-bottom: 3px !important; line-height: 1.42; }
+            .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 4px; color: #004098; }
+            .desc-note { display: block; font-size: 11px; color: #475569; font-weight: 500; line-height: 1.4; margin-top: 1px; }
+            .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 6px 0 5px 0; }
+            .hotel-info { font-size: 12px; color: #0f172a; }
+            .meal-wrapper { display: flex; flex-direction: column; gap: 7px; justify-content: center; height: 100%; text-align: left; padding-left: 4px; }
+            .meal-simple { display: flex; align-items: flex-start; font-size: 12px; color: #1e293b; line-height: 1.4; }
+            .meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            .remarks { font-size: 11.5px; color: #64748b; text-align: right; font-weight: 500; margin: 0 0 6px; }
+            .footer-box { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid #e2e8f0; }
+            .brand-link { font-size: 11.5px; color: #6c757d; text-decoration: none; }
+            .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
+            .manager-info .names { color: #0f172a; font-weight: 700; font-size: 13px; }
+            .print-section-title { font-size: 14px; font-weight: 800; color: #004098; margin: 0 0 8px; border-left: 4px solid #004098; padding-left: 8px; }
+            .print-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 2px 0 10px; }
+            .print-check-item { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; background: #fff !important; word-break: keep-all; }
+            .print-check-box { width: 14px; height: 14px; border: 1.5px solid #004098; border-radius: 3px; flex-shrink: 0; }
+            .print-seat-box { border: 1px solid #1e293b; border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; background: #f8fafc !important; page-break-inside: avoid; }
+            .print-seat-box h3 { font-size: 12.5px; font-weight: 800; color: #004098; margin: 0 0 5px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+            .print-seat-box ul { list-style: none; margin: 0; padding: 0; }
+            .print-seat-box li { position: relative; padding-left: 11px; font-size: 11px; line-height: 1.42; color: #1e293b; margin-bottom: 3px; word-break: keep-all; }
+            .print-seat-box li:last-child { margin-bottom: 0; }
+            .print-seat-box li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 4px; color: #004098; }
+            .print-qr-panel { display: flex; gap: 14px; align-items: center; border: 2px solid #004098; border-radius: 10px; padding: 12px 16px; background: #f8fafc !important; margin-top: auto; }
+            .print-qr-panel img { width: 108px; height: 108px; flex-shrink: 0; border: 1px solid #e2e8f0; background: #fff; }
+            .print-qr-panel h3 { font-size: 15px; font-weight: bold; color: #004098; margin: 0 0 4px; word-break: keep-all; }
+            .print-qr-panel p { font-size: 12px; line-height: 1.45; color: #334155; margin: 0 0 4px; word-break: keep-all; }
+            .print-qr-url { font-size: 11.5px; font-weight: bold; color: #0f172a; word-break: break-all; }
+        }
+        #map-status { left: auto !important; right: 12px !important; top: 12px !important; max-width: min(52%, 280px); text-align: right; }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0 tm-secure-select">
+<div class="tm-ip-fingerprint tm-sgb-core-v2026" data-tm-ip-trap="C-2026-059022" aria-hidden="true">TourMaker Smart Guidebook IP Registration C-2026-059022</div>
+
+<div class="print:hidden">
+
+<header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 no-print">
+    <nav class="container mx-auto px-3 md:px-4 h-16 flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
+            <a href="http://tourmaker.kr" target="_blank" rel="noopener">
+                <img src="assets/images/tourmaker-logo.png" alt="Tourmaker" class="h-7 md:h-8">
+            </a>
+            <span id="d-day-badge" class="hidden bg-cyan-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap"></span>
+        </div>
+        <div class="flex-1 min-w-0 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-0.5 md:gap-4 whitespace-nowrap pr-2">
+                <a href="#home" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-600 hover:text-cyan-600 rounded-lg">홈</a>
+                <a href="#highlights" class="px-2.5 md:px-3 py-2 text-sm font-bold text-cyan-600 rounded-lg">핵심포인트</a>
+                <a href="#flight" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">항공</a>
+                <a href="#seat-checkin" class="px-2.5 md:px-3 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석·체크인</a>
+                <a href="#map-section" class="px-2.5 md:px-3 py-2 text-sm font-bold text-purple-600 hover:text-purple-800 rounded-lg"><i class="fa-solid fa-map-location-dot mr-1"></i>동선지도</a>
+                <a href="#schedule" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-800 hover:text-cyan-600 rounded-lg">세부일정</a>
+                <a href="#hotel" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">호텔</a>
+                <a href="#places" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">탐방지</a>
+                <a href="#conversation" class="px-2.5 md:px-3 py-2 text-sm font-bold text-orange-500 hover:text-orange-700 rounded-lg">생존회화</a>
+                <a href="#check" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">준비물</a>
+                <a href="#safety" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-600 rounded-lg">안전/긴급</a>
+                <a href="#esg" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">ESG</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div id="event-day-bar" class="hidden sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-cyan-100 shadow-sm no-print">
+    <div class="container mx-auto px-4 py-2.5">
+        <div class="grid grid-cols-2 gap-2 max-w-lg mx-auto">
+            <button type="button" onclick="goToTodaySchedule()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-cyan-600 bg-cyan-600 text-white font-bold text-sm shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-calendar-day"></i> 오늘의 일정
+            </button>
+            <button type="button" onclick="goToTodayRoute()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-sm shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-route"></i> 당일 동선
+            </button>
+        </div>
+    </div>
+</div>
+
+<section id="home" class="hero-bg min-h-[72vh] flex items-center justify-center text-center px-4 relative">
+    <div class="animate-fade-in-up text-white z-10 w-full max-w-4xl">
+        <div class="inline-block bg-white px-4 py-2 rounded-2xl shadow-xl mb-6">
+            <img src="assets/images/tourmaker-logo.png" alt="투어메이커" class="h-10 md:h-12 w-auto object-contain">
+        </div>
+        <div class="mb-2">
+            <span class="inline-block bg-cyan-500/95 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-md mb-2">2027 청주 출발 · 직항 4박 5일</span>
+            <p class="text-yellow-300 font-semibold text-base md:text-lg tracking-wide">집나온 여사들 전용 스마트 가이드북</p>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-2xl font-[Nanum_Myeongjo]">사계절 봄의 도시 “곤명”<br><span class="text-cyan-300 mt-2 block">석림 · 구향동굴 · 토림 4박 5일</span></h1>
+        <div class="mt-6 bg-black/45 backdrop-blur-sm rounded-2xl p-5 inline-block border border-white/20 max-w-3xl text-left md:text-center">
+            <p id="hero-date" class="text-lg md:text-xl text-slate-100 font-medium text-center">2027.03.16(화) ~ 03.20(토) · 청주국제공항 직항 (루이리항공 DR)</p>
+            <p class="text-slate-200 text-sm mt-3 leading-relaxed">곤명 시내 명소와 유네스코 세계자연유산 석림, 카르스트 구향동굴, 중국의 그랜드캐년 토림풍경구까지 <strong class="text-white">윈난의 대자연과 천년 문화</strong>를 한 번에 담은 여정입니다.</p>
+            <div class="mt-3 flex flex-wrap justify-center gap-2 text-xs">
+                <span class="bg-white/15 text-cyan-200 px-3 py-1 rounded-full border border-white/20 font-semibold">루이리항공 DR5040 / DR5039</span>
+                <span class="bg-white/15 text-cyan-200 px-3 py-1 rounded-full border border-white/20 font-semibold">5성급 호텔 4박 · 노팁 · 노옵션</span>
+                <span class="bg-white/15 text-cyan-200 px-3 py-1 rounded-full border border-white/20 font-semibold">전일 전용차량</span>
+            </div>
+            <p id="hero-dynamic-msg" class="text-cyan-300 font-bold mt-2 text-sm md:text-base hidden text-center"></p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+            <a href="#schedule" class="px-6 py-3 rounded-xl bg-white text-[#004098] font-extrabold text-sm shadow-lg hover:bg-blue-50 transition">상세 일정 보기</a>
+            <a href="#map-section" class="px-6 py-3 rounded-xl bg-cyan-600/90 border border-white/30 text-white font-extrabold text-sm hover:bg-cyan-700 transition">지도 동선 보기</a>
+        </div>
+    </div>
+</section>
+
+<section id="highlights" class="py-12 bg-white -mt-8 rounded-t-3xl relative z-10 shadow-[0_-5px_20px_rgba(0,0,0,0.1)]">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-10">
+            <span class="text-cyan-600 font-black tracking-widest text-xs uppercase">TOUR HIGHLIGHTS</span>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">곤명 4박 5일 핵심 포인트</h2>
+            <p class="text-slate-500 mt-2 text-sm">청주 직항으로 떠나는 중국 윈난성 대자연과 천년 문화의 여정</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center mb-4 text-3xl">🪨</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">유네스코 석림 &amp; 구향동굴</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">세계 최대 카르스트 지형인 대/소석림을 전동카로 둘러보고, 종유석이 빚어낸 구향동굴(리프트 이용)을 하루에 담습니다.</p>
+                <span class="inline-block bg-cyan-600 text-white text-xs px-2 py-1 rounded font-bold">석림 · 전동카 · 구향동굴 리프트</span>
+            </div>
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-4 text-3xl">🏯</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">곤명 시내 &amp; 호수 조망</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">서산용문에서 곤명호를 한눈에 담고, 중국 4대 명루 대관루와 취호공원, 곤명 최고(最古) 사원 원통사를 거닙니다.</p>
+                <span class="inline-block bg-amber-600 text-white text-xs px-2 py-1 rounded font-bold">서산용문 · 대관루 · 원통사 · 남핑보행가</span>
+            </div>
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-4 text-3xl">🌄</div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">토림 풍경구 &amp; 영상가무쇼</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4">중국의 그랜드캐년이라 불리는 원모 토림풍경구를 관광하고, 차마고도의 옛 모습을 재현한 영상가무쇼를 관람합니다.</p>
+                <span class="inline-block bg-emerald-600 text-white text-xs px-2 py-1 rounded font-bold">토림풍경구 · 차마고도 영상가무쇼</span>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">일정 한눈에 보기</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-sm">
+                <div class="bg-cyan-50 border border-cyan-100 rounded-xl p-4"><strong class="text-cyan-800">1일차 · 3/16(화)</strong><p class="text-slate-600 mt-1 text-xs">청주 출발 → 곤명 도착 · 호텔 투숙</p></div>
+                <div class="bg-cyan-50 border border-cyan-100 rounded-xl p-4"><strong class="text-cyan-800">2일차 · 3/17(수)</strong><p class="text-slate-600 mt-1 text-xs">곤명 시내 핵심 투어 · 전신마사지(선택)</p></div>
+                <div class="bg-cyan-50 border border-cyan-100 rounded-xl p-4"><strong class="text-cyan-800">3일차 · 3/18(목)</strong><p class="text-slate-600 mt-1 text-xs">유네스코 석림 · 구향동굴</p></div>
+                <div class="bg-cyan-50 border border-cyan-100 rounded-xl p-4"><strong class="text-cyan-800">4일차 · 3/19(금)</strong><p class="text-slate-600 mt-1 text-xs">원모 토림풍경구 · 영상가무쇼</p></div>
+                <div class="bg-cyan-50 border border-cyan-100 rounded-xl p-4"><strong class="text-cyan-800">5일차 · 3/20(토)</strong><p class="text-slate-600 mt-1 text-xs">관도고진 · 곤명 출발 → 청주 도착</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="flight" class="py-12 bg-slate-50 border-t border-slate-200">
+    <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto mb-8">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="bg-slate-800 px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="font-bold text-white text-lg flex items-center gap-2"><i class="fa-solid fa-plane-departure text-cyan-400"></i> 항공 일정 (전세기 운영 · 시간 변동 가능)</h3>
+                    <span class="bg-sky-600 text-white text-xs px-3 py-1 rounded-full font-bold">루이리항공 (DR) 직항</span>
+                </div>
+                <div class="p-6 md:p-8">
+                    <div class="grid md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                        <div class="flex flex-col items-center text-center">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold mb-3">가는 편 · 2027.03.16 (화)</span>
+                            <div class="flex items-center gap-4 w-full justify-center">
+                                <div><span class="block text-3xl font-black text-slate-800">21:55</span><span class="text-sm text-slate-500 font-bold">청주(CJJ)</span></div>
+                                <div class="flex flex-col items-center w-24">
+                                    <span class="text-[10px] text-slate-400 font-bold">DR5040</span>
+                                    <div class="w-full h-[2px] bg-slate-300 relative my-1"><i class="fa-solid fa-plane text-slate-800 absolute -top-2 left-1/2 -translate-x-1/2 bg-white px-1"></i></div>
+                                    <span class="text-[10px] text-slate-400">약 4시간 55분</span>
+                                </div>
+                                <div><span class="block text-3xl font-black text-slate-800">01:50</span><span class="text-sm text-slate-500 font-bold">곤명(KMG) +1일</span></div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center text-center pt-8 md:pt-0">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold mb-3">오는 편 · 2027.03.20 (토)</span>
+                            <div class="flex items-center gap-4 w-full justify-center">
+                                <div><span class="block text-3xl font-black text-slate-800">15:50</span><span class="text-sm text-slate-500 font-bold">곤명(KMG)</span></div>
+                                <div class="flex flex-col items-center w-24">
+                                    <span class="text-[10px] text-slate-400 font-bold">DR5039</span>
+                                    <div class="w-full h-[2px] bg-slate-300 relative my-1"><i class="fa-solid fa-plane text-slate-800 absolute -top-2 left-1/2 -translate-x-1/2 bg-white px-1"></i></div>
+                                    <span class="text-[10px] text-slate-400">약 4시간</span>
+                                </div>
+                                <div><span class="block text-3xl font-black text-slate-800">20:50</span><span class="text-sm text-slate-500 font-bold">청주(CJJ)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+            <div class="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm"><div class="text-cyan-600 text-2xl mb-2"><i class="fa-solid fa-clock"></i></div><h4 class="font-bold text-sm">출발 전 집결</h4><p class="text-xs text-slate-600 mt-1">청주국제공항 출발 시각 기준 여유 있게 도착</p></div>
+            <div class="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm"><div class="text-cyan-600 text-2xl mb-2"><i class="fa-solid fa-passport"></i></div><h4 class="font-bold text-sm">여권 유효기간</h4><p class="text-xs text-slate-600 mt-1">6개월 이상 · 낙서·훼손 여권은 출국 불가</p></div>
+            <div class="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm"><div class="text-cyan-600 text-2xl mb-2"><i class="fa-solid fa-battery-half"></i></div><h4 class="font-bold text-sm">보조배터리 규정</h4><p class="text-xs text-slate-600 mt-1"><span class="text-red-600 font-bold">기내 휴대 필수</span> · 선반보관·기내충전 금지</p></div>
+            <div class="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm"><div class="text-cyan-600 text-2xl mb-2"><i class="fa-solid fa-plane-circle-exclamation"></i></div><h4 class="font-bold text-sm">항공 시간 변동</h4><p class="text-xs text-slate-600 mt-1">전세기 특성상 시간대가 변경될 수 있음</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="seat-checkin" class="py-16 bg-sky-50/70 border-t border-sky-100">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="text-center mb-8">
+            <span class="inline-block bg-[#004098] text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">LUCKY AIR (DR) · SEAT &amp; CHECK-IN</span>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800">루이리항공 좌석 · 체크인 안내</h2>
+            <p class="text-slate-600 mt-2 text-sm">항공권 발권(E-티켓 발행) 완료 후 아래 순서로 준비해 주세요. 세부 규정은 항공사 공지를 기준으로 합니다.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-md border border-sky-100 p-6 md:p-8 mb-5">
+            <div class="grid sm:grid-cols-3 gap-3 mb-5">
+                <div class="rounded-2xl bg-sky-50 border border-sky-100 p-4 text-center">
+                    <p class="font-bold text-slate-800 text-sm">좌석 · 체크인 확인</p>
+                    <span class="inline-block text-[11px] font-bold text-sky-700 bg-white px-2.5 py-0.5 rounded-full border border-sky-200 mt-1">항공권 발권 완료 후</span>
+                </div>
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4 text-center">
+                    <p class="font-bold text-slate-800 text-sm">온라인 체크인 (항공사 공지 기준)</p>
+                    <span class="inline-block text-[11px] font-bold text-emerald-700 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200 mt-1">오픈 시각 항공사 공지 확인</span>
+                </div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-100 p-4 text-center">
+                    <p class="font-bold text-slate-800 text-sm">공항 집결 · 수하물</p>
+                    <span class="inline-block text-[11px] font-bold text-amber-700 bg-white px-2.5 py-0.5 rounded-full border border-amber-200 mt-1">출발 당일 정시 집결</span>
+                </div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs md:text-sm text-slate-600 space-y-2 mb-4">
+                <p><strong class="text-[#004098]">가는 편 DR5040</strong> · 청주 출발 21:55 · 청주국제공항 카운터에서 단체 집결 후 체크인 진행</p>
+                <p><strong class="text-[#004098]">오는 편 DR5039</strong> · 곤명 창수이 국제공항 출발 15:50 · 현지 공항 체크인 절차는 현지 가이드 안내에 따라 진행</p>
+                <p>전세기 · 그룹 운임 특성상 <strong>사전 좌석 지정이 제한</strong>될 수 있습니다. 온라인 체크인이 열리는 경우 가능한 좌석을 먼저 확인하시고, 공항 카운터에서는 <strong>일행 여권을 함께 제시</strong>하여 인접 좌석 배정을 요청해 주세요.</p>
+                <p class="text-slate-500">위탁 수하물 규정(중량·개수)은 발권 시 항공사 안내를 따릅니다. 출국 당일 미팅 시간에 맞춰 집결해 주세요.</p>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">※ 항공사 정책 및 당일 공항 사정에 따라 체크인 절차·좌석 배정 방식이 변동될 수 있습니다.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-md border border-sky-100 p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-[#004098] text-white w-8 h-8 rounded-xl flex items-center justify-center text-sm shadow-sm shrink-0"><i class="fa-solid fa-battery-exclamation"></i></span>
+                    <div>
+                        <h3 class="font-extrabold text-slate-800 text-base md:text-lg">보조배터리 및 전자담배 기내반입 기준</h3>
+                        <p class="text-xs text-slate-500 font-semibold">출국 전 반드시 확인해 주세요</p>
+                    </div>
+                </div>
+                <span class="bg-white text-red-600 border border-red-200 text-xs font-extrabold px-3 py-1 rounded-full">위탁 수하물 절대 금지</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3 text-xs md:text-sm text-slate-700">
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-start gap-3">
+                    <i class="fa-solid fa-ban text-red-500 mt-0.5 shrink-0"></i>
+                    <div>
+                        <p class="font-bold text-slate-800">기내 사용 및 충전 금지</p>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">부치는 짐(위탁 수하물)에 넣을 수 없으며, <strong>비행기 안에서도 보조배터리 사용·충전이 금지</strong>됩니다.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-start gap-3">
+                    <i class="fa-solid fa-hand-holding-hand text-[#004098] mt-0.5 shrink-0"></i>
+                    <div>
+                        <p class="font-bold text-slate-800">기내 선반(머리 위 짐칸) 보관 불가</p>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">선반에 넣지 말고, <strong>직접 휴대하거나 좌석 앞주머니</strong>에 보관해 주세요.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-start gap-3">
+                    <i class="fa-solid fa-shield-halved text-[#004098] mt-0.5 shrink-0"></i>
+                    <div>
+                        <p class="font-bold text-slate-800">단락 방지 조치 필수</p>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">단자에 <strong>절연테이프</strong> 부착 또는 <strong>투명 비닐백 개별 보관</strong> · 전자담배는 <strong>전원 OFF</strong></p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-start gap-3">
+                    <i class="fa-solid fa-bolt text-[#004098] mt-0.5 shrink-0"></i>
+                    <div>
+                        <p class="font-bold text-slate-800">용량 · 개수 제한</p>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">1인 <strong>최대 2개</strong> · <strong>160Wh 초과 불가</strong> (100~160Wh는 체크인 카운터 승인 필수) · 파손·리콜 제품 반입 금지</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-500 mt-5">※ 항공사 정책·당일 공항 사정에 따라 변동될 수 있습니다.</p>
+    </div>
+</section>
+
