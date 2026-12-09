@@ -1339,12 +1339,12 @@ const spots = {
     guandu: { c:[24.9631,102.7586], t:'관도고진', col:'#0ea5e9', i:'🏮' }
 };
 const mapHints = {
-    all: '전체 여정: 강원 도계 → 청주공항 ✈️ 곤명공항 → 윙게이트(공항)·힐튼 가든인(시내) → 석림·구향동굴·토림·관도고진 → 청주공항 → 강원 도계',
-    day1: '1일차: 강원 도계 → 청주국제공항 ✈️ 곤명 창수이공항 → 공항 인근 윙게이트 / 시내 힐튼 가든인',
-    day2: '2일차: 시내 호텔(힐튼 가든인) → 서산용문 → 대관루 → 취호공원 → 원통사 → 운남민속촌 → 남핑보행가 → 호텔',
-    day3: '3일차: 호텔(힐튼/윙게이트) → 대/소석림 → 구향동굴 → 호텔',
-    day4: '4일차: 호텔(힐튼/윙게이트) → 원모 토림풍경구 → 호텔 (영상가무쇼)',
-    day5: '5일차: 호텔 → 관도고진 → 곤명 창수이공항 ✈️ 청주국제공항 → 강원 도계 귀환'
+    all: '전체 여정: 강원 도계 → 청주공항 ✈️ 곤명공항 → 1박 윙게이트(공항) → 2~4박 힐튼 가든인(시내) · 석림·구향동굴·토림·관도고진 → 청주공항 → 강원 도계',
+    day1: '1일차: 강원 도계 → 청주국제공항 ✈️ 곤명 창수이공항 → 윙게이트(공항 인근, 1박 투숙)',
+    day2: '2일차: 윙게이트(공항 인근) → 서산용문 → 대관루 → 취호공원 → 원통사 → 운남민속촌 → 남핑보행가 → 힐튼 가든인(시내, 2일차 투숙)',
+    day3: '3일차: 힐튼 가든인(시내) → 대/소석림 → 구향동굴 → 힐튼 가든인(시내)',
+    day4: '4일차: 힐튼 가든인(시내) → 원모 토림풍경구 → 힐튼 가든인(시내 · 영상가무쇼)',
+    day5: '5일차: 힐튼 가든인(시내) → 관도고진 → 곤명 창수이공항 ✈️ 청주국제공항 → 강원 도계 귀환'
 };
 const routes = {
     all: {
@@ -1354,8 +1354,9 @@ const routes = {
         legs: [
             { from:'dogye', to:'cjj', mode:'road', color:'#004098', label:'강원 도계 → 청주국제공항' },
             { from:'cjj', to:'kmg', mode:'air', color:'#0891b2', label:'DR5040 청주→곤명 (21:55→01:50)', durationMin: 295 },
-            { from:'kmg', to:'hotel_wingate', mode:'road', color:'#7c3aed', label:'공항 → 윙게이트(약 8분)' },
-            { from:'hotel_wingate', to:'hotel_hilton', mode:'road', color:'#8b5cf6', label:'시내 거점 힐튼 가든인' },
+            { from:'kmg', to:'hotel_wingate', mode:'road', color:'#7c3aed', label:'1일차 공항 → 윙게이트(약 8분)' },
+            { from:'hotel_wingate', to:'xishan', mode:'road', color:'#f59e0b', label:'2일차 윙게이트 출발 → 서산용문' },
+            { from:'xishan', to:'hotel_hilton', mode:'road', color:'#8b5cf6', label:'2일차 시내 관광 후 힐튼 가든인 투숙' },
             { from:'hotel_hilton', to:'shilin', mode:'road', color:'#059669' },
             { from:'shilin', to:'jiuxiang', mode:'road', color:'#0891b2' },
             { from:'jiuxiang', to:'hotel_hilton', mode:'road', color:'#0891b2' },
@@ -1368,24 +1369,23 @@ const routes = {
         ]
     },
     day1: {
-        zoom: ['kmg','hotel_wingate','hotel_hilton'], extraPins: ['hotel_wingate','hotel_hilton'], maxZoom: 11,
+        zoom: ['kmg','hotel_wingate'], maxZoom: 12,
         legs: [
             { from:'dogye', to:'cjj', mode:'road', color:'#004098', label:'강원 도계 → 청주국제공항' },
             { from:'cjj', to:'kmg', mode:'air', color:'#0891b2', label:'DR5040 (21:55→01:50)', durationMin: 295 },
-            { from:'kmg', to:'hotel_wingate', mode:'road', color:'#7c3aed', label:'공항 인근 윙게이트 (약 8분)' },
-            { from:'hotel_wingate', to:'hotel_hilton', mode:'road', color:'#8b5cf6', label:'시내 힐튼 가든인 위치' }
+            { from:'kmg', to:'hotel_wingate', mode:'road', color:'#7c3aed', label:'공항 인근 윙게이트 투숙 (약 8분)' }
         ]
     },
     day2: {
-        zoom: ['hotel_hilton','hotel_wingate','xishan','daguan','cuihu','yuantong','ethnic','nanping'], extraPins: ['hotel_wingate'], maxZoom: 12,
+        zoom: ['hotel_wingate','hotel_hilton','xishan','daguan','cuihu','yuantong','ethnic','nanping'], maxZoom: 11,
         legs: [
-            { from:'hotel_hilton', to:'xishan', mode:'road', color:'#f59e0b' },
+            { from:'hotel_wingate', to:'xishan', mode:'road', color:'#f59e0b', label:'윙게이트(공항) 출발 → 서산용문' },
             { from:'xishan', to:'daguan', mode:'road', color:'#f59e0b' },
             { from:'daguan', to:'cuihu', mode:'road', color:'#10b981' },
             { from:'cuihu', to:'yuantong', mode:'road', color:'#f59e0b' },
             { from:'yuantong', to:'ethnic', mode:'road', color:'#e11d48' },
             { from:'ethnic', to:'nanping', mode:'road', color:'#10b981' },
-            { from:'nanping', to:'hotel_hilton', mode:'road', color:'#8b5cf6' }
+            { from:'nanping', to:'hotel_hilton', mode:'road', color:'#8b5cf6', label:'시내 힐튼 가든인 투숙' }
         ]
     },
     day3: {
